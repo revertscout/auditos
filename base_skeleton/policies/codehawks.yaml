@@ -1,0 +1,22 @@
+platform: codehawks
+source:
+  local_ref: ref/codehawks-docs
+  accessed_at: 2026-04-08
+submission_units:
+  high_medium: individual
+  low: consolidated_report
+editing:
+  edit_window_hours: null
+proof:
+  burden_of_proof: high
+  vague_generalities_invalid: true
+validity_rules:
+  contest_spec_plus_in_scope_code_define_validity: true
+  updated_official_spec_after_kickoff_is_binding: true
+risk_rules:
+  invalid_rate_disqualification_threshold_percent: 85
+  gas_qa_info_not_rewarded: true
+duplicate_rules:
+  root_cause_based: true
+quality_risks:
+  - excessive_ai_reliance_can_risk_disqualification

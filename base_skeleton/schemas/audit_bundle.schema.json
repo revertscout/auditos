@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audit Bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "contest",
+    "repo",
+    "toolchain",
+    "artifact_registry",
+    "run_summary"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "contest_id",
+        "title"
+      ],
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": [
+            "code4rena",
+            "codehawks",
+            "hackenproof"
+          ]
+        },
+        "contest_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "commit_sha"
+      ],
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "commit_sha": {
+          "type": "string",
+          "minLength": 7
+        }
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "foundry",
+        "slither",
+        "aderyn"
+      ],
+      "properties": {
+        "foundry": {
+          "type": "string"
+        },
+        "slither": {
+          "type": "string"
+        },
+        "aderyn": {
+          "type": "string"
+        }
+      }
+    },
+    "artifact_registry": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "path",
+          "producer"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "producer": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "run_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "started_at",
+        "finished_at",
+        "decision"
+      ],
+      "properties": {
+        "started_at": {
+          "type": "string"
+        },
+        "finished_at": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "research_only",
+            "candidate_found",
+            "submit_ready",
+            "hold",
+            "kill"
+          ]
+        },
+        "rejected_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

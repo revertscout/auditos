@@ -1,0 +1,6 @@
+dependency_realism:
+  external_dependencies:
+    - name: ""
+      assumption: ""
+      failure_mode: ""
+      realism_score: 0

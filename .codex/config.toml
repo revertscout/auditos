@@ -1,0 +1,8 @@
+[mcp_servers.code4rena]
+url = "https://docs.code4rena.com/~gitbook/mcp"
+
+[mcp_servers.hackenproof-docs]
+url = "https://docs.hackenproof.com/~gitbook/mcp"
+
+[mcp_servers.cyfrin-codehawks]
+url = "https://docs.codehawks.com/~gitbook/mcp"

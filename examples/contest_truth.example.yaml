@@ -1,0 +1,24 @@
+contest:
+  platform: codehawks
+  contest_id: ff-001
+  title: Example Vault
+
+truth_sources:
+  - kind: official_contest_spec
+    ref: https://www.codehawks.com/contests/example
+    priority: 1
+    accessed_at: 2026-04-08
+
+scope:
+  in_scope:
+    - src/Vault.sol
+  out_of_scope:
+    - scripts/
+
+known_issues: []
+clarifications: []
+proof_requirements:
+  - include sufficient proof and concrete code locations
+platform_constraints:
+  - lows should be consolidated
+ambiguities: []

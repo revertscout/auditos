@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROFILE_DIR="${GH_PROFILE_DIR:-$HOME/.config/gh-t3chn}"
+EXPECTED_LOGIN="${GH_EXPECTED_LOGIN:-t3chn}"
+GH_BIN="${GH_BIN:-/opt/homebrew/bin/gh}"
+TOKEN_ENV_VAR="${GH_TOKEN_ENV_VAR:-GH_MAIN_TOKEN}"
+TOKEN_VALUE="${!TOKEN_ENV_VAR:-}"
+
+subcmd="${1:-}"
+subsubcmd="${2:-}"
+
+run_gh() {
+  if [[ -n "$TOKEN_VALUE" ]]; then
+    env GH_CONFIG_DIR="$PROFILE_DIR" GH_TOKEN="$TOKEN_VALUE" "$GH_BIN" "$@"
+  else
+    env GH_CONFIG_DIR="$PROFILE_DIR" "$GH_BIN" "$@"
+  fi
+}
+
+if [[ "$subcmd" == "auth" ]]; then
+  run_gh "$@"
+  exit $?
+fi
+
+login="$(run_gh api user --jq .login 2>/dev/null || true)"
+if [[ "$login" != "$EXPECTED_LOGIN" ]]; then
+  printf 'error: gh profile %s is not authenticated as %s\n' "$PROFILE_DIR" "$EXPECTED_LOGIN" >&2
+  if [[ -n "$TOKEN_VALUE" ]]; then
+    printf 'error: %s is set, but it does not resolve to %s\n' "$TOKEN_ENV_VAR" "$EXPECTED_LOGIN" >&2
+  else
+    printf 'run: GH_CONFIG_DIR=%s gh auth login --hostname github.com --git-protocol ssh --web\n' "$PROFILE_DIR" >&2
+    printf 'or set %s for non-interactive agent use\n' "$TOKEN_ENV_VAR" >&2
+  fi
+  exit 2
+fi
+
+run_gh "$@"

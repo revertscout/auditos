@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Vulnerability IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "candidate_id",
+    "title",
+    "broken_property",
+    "invariant_class",
+    "root_cause",
+    "attack_path",
+    "preconditions",
+    "assumption_set",
+    "contracts",
+    "functions",
+    "severity_hypothesis",
+    "confidence",
+    "evidence_refs",
+    "poc_status",
+    "duplicate_risk",
+    "known_issue_risk",
+    "platform_fit"
+  ],
+  "properties": {
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "broken_property": {
+      "type": "string",
+      "minLength": 5
+    },
+    "invariant_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "root_cause": {
+      "type": "string",
+      "minLength": 5
+    },
+    "attack_path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumption_set": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "functions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "severity_hypothesis": {
+      "type": "string",
+      "enum": [
+        "qa",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "poc_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "planned",
+        "partial",
+        "runnable"
+      ]
+    },
+    "duplicate_risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "known_issue_risk": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "platform_fit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code4rena",
+        "codehawks",
+        "hackenproof"
+      ],
+      "properties": {
+        "code4rena": {
+          "type": "string",
+          "enum": [
+            "fit",
+            "weak",
+            "blocked"
+          ]
+        },
+        "codehawks": {
+          "type": "string",
+          "enum": [
+            "fit",
+            "weak",
+            "blocked"
+          ]
+        },
+        "hackenproof": {
+          "type": "string",
+          "enum": [
+            "fit",
+            "weak",
+            "blocked"
+          ]
+        }
+      }
+    },
+    "impact_summary": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

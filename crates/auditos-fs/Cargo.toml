@@ -1,0 +1,8 @@
+[package]
+name = "auditos-fs"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+auditos-core = { path = "../auditos-core" }

@@ -1,0 +1,10 @@
+[package]
+name = "auditos-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+auditos-contract = { path = "../auditos-contract" }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

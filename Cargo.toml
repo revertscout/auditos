@@ -1,0 +1,18 @@
+[workspace]
+members = [
+  "crates/auditos-contract",
+  "crates/auditos-core",
+  "crates/auditos-fs",
+  "crates/auditos-cli",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"

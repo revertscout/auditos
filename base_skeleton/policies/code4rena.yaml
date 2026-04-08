@@ -1,0 +1,21 @@
+platform: code4rena
+source:
+  url: https://docs.code4rena.com/competitions/submission-guidelines.md
+  accessed_at: 2026-04-08
+submission_units:
+  high_medium: individual
+  qa_low_governance: single_consolidated_report
+editing:
+  edit_window_hours: 2
+  withdraw_window_hours: 2
+proof:
+  hm_runnable_poc_required_for_solidity_evm: true
+  hm_poc_exception: signal_gte_0_4_or_readme_override
+  burden_of_proof: high
+known_issue_rules:
+  v12_findings_are_known_issues: true
+duplicate_rules:
+  root_cause_based: true
+quality_risks:
+  - spam_or_llm_nonsense_can_trigger_account_consequences
+  - overstating_qa_as_hm_reduces_score

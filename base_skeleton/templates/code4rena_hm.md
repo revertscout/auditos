@@ -1,0 +1,9 @@
+## Summary
+
+## Vulnerability Details
+
+## Impact
+
+## Proof of Concept
+
+## Recommended Mitigation

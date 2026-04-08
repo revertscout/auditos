@@ -1,0 +1,45 @@
+{
+  "run_id": "run-001",
+  "contest": {
+    "platform": "codehawks",
+    "contest_id": "ff-001",
+    "title": "Example Vault"
+  },
+  "repo": {
+    "url": "https://github.com/example/vault",
+    "commit_sha": "abc1234def5678"
+  },
+  "toolchain": {
+    "foundry": "forge 1.0.0-example",
+    "slither": "0.10.0-example",
+    "aderyn": "0.5.0-example"
+  },
+  "artifact_registry": [
+    {
+      "kind": "contest_truth",
+      "path": "contest_truth.yaml",
+      "producer": "truth_engine"
+    },
+    {
+      "kind": "protocol_model",
+      "path": "protocol_model.yaml",
+      "producer": "protocol_model_engine"
+    },
+    {
+      "kind": "scenario_pack",
+      "path": "scenario_pack.yaml",
+      "producer": "scenario_engine"
+    }
+  ],
+  "run_summary": {
+    "started_at": "2026-04-08T10:00:00Z",
+    "finished_at": "2026-04-08T10:25:00Z",
+    "decision": "candidate_found",
+    "rejected_candidates": [
+      "gas-001"
+    ],
+    "notes": [
+      "initial deterministic run"
+    ]
+  }
+}

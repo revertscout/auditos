@@ -1,0 +1,12 @@
+{
+  "platform": "codehawks",
+  "contest_id": "ff-001",
+  "in_scope": [
+    "src/Vault.sol"
+  ],
+  "out_of_scope": [
+    "scripts/",
+    "deploy/"
+  ],
+  "known_issues": []
+}

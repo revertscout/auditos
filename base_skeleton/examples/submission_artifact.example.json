@@ -1,0 +1,25 @@
+{
+  "platform": "codehawks",
+  "submission_type": "medium",
+  "title": "Stale strategy accounting can over-mint shares",
+  "summary": "Vault share issuance trusts stale strategy-reported assets before minting shares.",
+  "impact": "An attacker can receive more shares than deserved and dilute honest users.",
+  "vulnerability_details": "The vault reads stale accounting data before minting new shares.",
+  "repro_steps": [
+    "Prepare stale strategy state",
+    "Call deposit",
+    "Observe over-minting"
+  ],
+  "evidence_refs": [
+    "trace://run-001/trace-7",
+    "lines://src/Vault.sol:88-121"
+  ],
+  "poc_refs": [
+    "tests/PoC.t.sol::test_overMinting"
+  ],
+  "classification": {
+    "severity": "medium",
+    "confidence": "medium"
+  },
+  "language": "en"
+}

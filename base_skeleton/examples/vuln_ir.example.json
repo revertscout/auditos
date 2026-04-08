@@ -1,0 +1,40 @@
+{
+  "candidate_id": "accounting-001",
+  "title": "Stale strategy accounting can over-mint shares",
+  "broken_property": "share issuance must reflect real assets under management",
+  "invariant_class": "accounting_consistency",
+  "root_cause": "deposit logic trusts stale reported assets before minting shares",
+  "attack_path": [
+    "strategy balance becomes stale",
+    "user deposits against stale balance",
+    "shares are over-minted"
+  ],
+  "preconditions": [
+    "reported assets can lag real assets"
+  ],
+  "assumption_set": [
+    "strategy report is externally callable before deposit"
+  ],
+  "contracts": [
+    "Vault"
+  ],
+  "functions": [
+    "deposit",
+    "totalAssets"
+  ],
+  "severity_hypothesis": "medium",
+  "confidence": "medium",
+  "evidence_refs": [
+    "trace://run-001/trace-7",
+    "lines://src/Vault.sol:88-121"
+  ],
+  "poc_status": "planned",
+  "duplicate_risk": "low",
+  "known_issue_risk": "low",
+  "platform_fit": {
+    "code4rena": "fit",
+    "codehawks": "fit",
+    "hackenproof": "fit"
+  },
+  "impact_summary": "new depositors can receive inflated shares at the expense of existing holders"
+}

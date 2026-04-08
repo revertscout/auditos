@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Submission Artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "submission_type",
+    "title",
+    "summary",
+    "impact",
+    "repro_steps",
+    "evidence_refs",
+    "classification"
+  ],
+  "properties": {
+    "platform": {
+      "type": "string",
+      "enum": [
+        "code4rena",
+        "codehawks",
+        "hackenproof"
+      ]
+    },
+    "submission_type": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "qa",
+        "low",
+        "bug_bounty"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 5
+    },
+    "impact": {
+      "type": "string",
+      "minLength": 5
+    },
+    "vulnerability_details": {
+      "type": "string"
+    },
+    "repro_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "poc_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "severity",
+        "confidence"
+      ],
+      "properties": {
+        "severity": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "const": "en"
+    }
+  }
+}

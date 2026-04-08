@@ -1,0 +1,15 @@
+scenario_pack:
+  generated_from:
+    contest_truth: "contest_truth.yaml"
+    protocol_model: "protocol_model.yaml"
+
+invariant_families:
+  - name: ""
+    rationale: ""
+
+scenarios:
+  - id: ""
+    archetype: ""
+    priority_score: 0
+    preconditions: []
+    expected_evidence_types: []

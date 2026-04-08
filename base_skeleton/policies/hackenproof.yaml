@@ -1,0 +1,27 @@
+platform: hackenproof
+source:
+  url: https://docs.hackenproof.com/bug-bounty/reports-basics.md
+  accessed_at: 2026-04-08
+workflow_states:
+  open:
+    - New
+    - In Review
+    - Need More Info
+    - Triaged
+    - Paid
+  closed:
+    - Resolved
+    - Duplicate
+    - Informative
+    - Out of scope
+    - Not Applicable
+    - Spam
+    - Disclosed
+proof:
+  burden_of_proof: triage_ready
+sla:
+  need_more_info_timeout_days: 15
+duplicate_rules:
+  cross_platform_duplicates_possible_if_company_provides_evidence: true
+quality_risks:
+  - unanswered_need_more_info_moves_to_not_applicable

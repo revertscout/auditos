@@ -1,0 +1,10 @@
+precision_dashboard:
+  contest_id: ""
+  platform: ""
+  judged_valid_rate: 0
+  judged_duplicate_rate: 0
+  judged_invalid_rate: 0
+  hm_runnable_poc_rate: 0
+  top_invalid_reasons: []
+  top_duplicate_reasons: []
+  notes: []

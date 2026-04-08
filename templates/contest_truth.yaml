@@ -1,0 +1,22 @@
+contest:
+  platform: ""
+  contest_id: ""
+  title: ""
+
+truth_sources:
+  - kind: readme
+    ref: ""
+    priority: 1
+    accessed_at: ""
+
+scope:
+  in_scope:
+    - ""
+  out_of_scope:
+    - ""
+
+known_issues: []
+clarifications: []
+proof_requirements: []
+platform_constraints: []
+ambiguities: []

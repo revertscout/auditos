@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+REPO_NAME="${1:-$(basename "$ROOT")}"
+OWNER="${GH_OWNER:-revertscout}"
+
+if [[ "$OWNER" != "revertscout" ]]; then
+  printf 'error: this helper is locked to owner revertscout, got %s\n' "$OWNER" >&2
+  exit 2
+fi
+
+exec "$ROOT/tools/gh-rs" repo create "$OWNER/$REPO_NAME" \
+  --public \
+  --source "$ROOT" \
+  --remote origin

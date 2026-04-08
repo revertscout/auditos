@@ -1,0 +1,9 @@
+submission_decision:
+  decision: hold
+  candidate_id: ""
+  platform: ""
+  reasons: []
+  blockers: []
+  duplicate_assessment: ""
+  known_issue_assessment: ""
+  next_action: ""

@@ -1,0 +1,27 @@
+protocol:
+  type: yield_vault
+  summary: Users deposit assets, strategy allocates capital, admin can rotate strategy.
+
+actors:
+  - name: user
+    role: depositor
+  - name: admin
+    role: privileged_operator
+
+assets:
+  - underlying_token
+liabilities:
+  - shares
+privileged_operations:
+  - setStrategy
+value_entry_points:
+  - deposit
+value_exit_points:
+  - withdraw
+oracle_surfaces: []
+external_dependencies:
+  - strategy
+control_plane_dependencies:
+  - admin_timelock
+assumptions:
+  - strategy reports honest balances

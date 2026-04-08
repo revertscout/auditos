@@ -1,0 +1,17 @@
+protocol:
+  type: ""
+  summary: ""
+
+actors:
+  - name: ""
+    role: ""
+
+assets: []
+liabilities: []
+privileged_operations: []
+value_entry_points: []
+value_exit_points: []
+oracle_surfaces: []
+external_dependencies: []
+control_plane_dependencies: []
+assumptions: []

@@ -1,0 +1,17 @@
+[package]
+name = "auditos-cli"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "auditos"
+path = "src/main.rs"
+
+[dependencies]
+auditos-contract = { path = "../auditos-contract" }
+auditos-core = { path = "../auditos-core" }
+auditos-fs = { path = "../auditos-fs" }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }

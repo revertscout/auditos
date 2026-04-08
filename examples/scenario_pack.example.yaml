@@ -1,0 +1,18 @@
+scenario_pack:
+  generated_from:
+    contest_truth: contest_truth.yaml
+    protocol_model: protocol_model.yaml
+
+invariant_families:
+  - name: accounting_consistency
+    rationale: total assets and liabilities should remain coherent
+
+scenarios:
+  - id: accounting-001
+    archetype: stale_balance_accounting
+    priority_score: 9
+    preconditions:
+      - strategy balance can be manipulated or misreported
+    expected_evidence_types:
+      - invariant violation
+      - runnable poc
